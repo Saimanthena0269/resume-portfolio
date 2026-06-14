@@ -1,0 +1,7 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Temp extraction / source CV (keep out of the public repo if you prefer)
+_docx_extract/
