@@ -8,30 +8,37 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0b1020;
-      --bg-soft: #0f1730;
-      --surface: #121b36;
-      --surface-2: #16213f;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #e8edf7;
-      --text-dim: #a7b0c4;
-      --text-faint: #7a849b;
-      --accent: #5b8cff;
-      --accent-2: #7c5cff;
-      --accent-soft: rgba(91, 140, 255, 0.12);
-      --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
-      --radius: 18px;
-      --maxw: 1120px;
+      /* Light, premium neutral palette */
+      --bg: #fbfbfd;
+      --bg-alt: #f4f5f8;
+      --surface: #ffffff;
+      --text: #14161c;
+      --text-dim: #51596b;
+      --text-faint: #8b93a3;
+      --border: #e7e9ef;
+      --border-strong: #d8dbe4;
+
+      /* Single refined accent (no purple, no clash) */
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eaf1fe;
+      --accent-ring: rgba(37, 99, 235, 0.16);
+
+      --shadow-sm: 0 1px 2px rgba(20, 22, 28, 0.04), 0 1px 3px rgba(20, 22, 28, 0.06);
+      --shadow-md: 0 10px 30px -12px rgba(20, 22, 28, 0.18);
+      --shadow-lg: 0 24px 60px -24px rgba(20, 22, 28, 0.28);
+      --radius: 16px;
+      --radius-lg: 22px;
+      --maxw: 1080px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -39,197 +46,217 @@
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
 
-    /* Ambient background glow */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(60% 50% at 15% 0%, rgba(91, 140, 255, 0.18), transparent 60%),
-        radial-gradient(50% 50% at 90% 10%, rgba(124, 92, 255, 0.16), transparent 60%),
-        radial-gradient(60% 60% at 50% 100%, rgba(38, 70, 160, 0.14), transparent 65%);
-    }
-
-    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.2; letter-spacing: -0.02em; }
-
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.18; letter-spacing: -0.022em; color: var(--text); }
     a { color: inherit; text-decoration: none; }
 
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 
     /* ---------- Nav ---------- */
     header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(11, 16, 32, 0.72);
-      border-bottom: 1px solid var(--border);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(251, 251, 253, 0.8);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 70px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; font-family: 'Plus Jakarta Sans'; font-weight: 800; font-size: 1.05rem; }
+    header.scrolled { border-bottom-color: var(--border); box-shadow: var(--shadow-sm); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: 'Plus Jakarta Sans'; font-weight: 700; font-size: 1rem; }
     .brand .mark {
-      width: 38px; height: 38px; border-radius: 11px;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff; font-weight: 800; font-size: 0.95rem;
-      box-shadow: 0 8px 20px -6px rgba(91, 140, 255, 0.6);
+      width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(140deg, var(--accent), var(--accent-dark));
+      color: #fff; font-weight: 700; font-size: 0.9rem; letter-spacing: -0.02em;
+      box-shadow: 0 6px 16px -6px var(--accent-ring);
     }
-    .nav-links { display: flex; gap: 6px; align-items: center; }
+    .nav-links { display: flex; gap: 2px; align-items: center; }
     .nav-links a {
       font-size: 0.9rem; color: var(--text-dim); font-weight: 500;
-      padding: 8px 14px; border-radius: 10px; transition: all 0.2s ease;
+      padding: 8px 14px; border-radius: 9px; transition: color 0.2s ease, background 0.2s ease;
     }
-    .nav-links a:hover { color: var(--text); background: var(--accent-soft); }
+    .nav-links a:hover { color: var(--text); background: var(--bg-alt); }
     .nav-cta {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff !important; font-weight: 600;
-      box-shadow: 0 8px 18px -8px rgba(91, 140, 255, 0.7);
+      margin-left: 6px; background: var(--text); color: #fff !important; font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease !important;
     }
-    .nav-cta:hover { filter: brightness(1.08); }
-    .menu-btn { display: none; background: none; border: 1px solid var(--border-strong); color: var(--text); width: 42px; height: 42px; border-radius: 11px; font-size: 1.2rem; cursor: pointer; }
+    .nav-cta:hover { background: #000 !important; transform: translateY(-1px); }
+    .menu-btn {
+      display: none; background: var(--surface); border: 1px solid var(--border-strong);
+      color: var(--text); width: 42px; height: 42px; border-radius: 11px; cursor: pointer;
+      align-items: center; justify-content: center;
+    }
+    .menu-btn svg { width: 20px; height: 20px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 11px; font-weight: 600; font-size: 0.93rem;
+      font-family: 'Inter'; cursor: pointer; transition: all 0.2s ease; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px -10px var(--accent-ring); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 12px 26px -10px var(--accent-ring); }
+    .btn-ghost { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
     /* ---------- Hero ---------- */
-    .hero { padding: 150px 0 90px; }
+    .hero { position: relative; padding: 142px 0 80px; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(50% 60% at 78% 8%, var(--accent-soft), transparent 70%);
+      opacity: 0.7;
+    }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.82rem; font-weight: 600; color: var(--accent);
-      background: var(--accent-soft); border: 1px solid var(--border-strong);
-      padding: 7px 14px; border-radius: 100px; margin-bottom: 22px;
-    }
-    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(91,140,255,0.2); }
-    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; }
-    .hero h1 .grad {
-      background: linear-gradient(120deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero .role { font-size: clamp(1.05rem, 2.5vw, 1.35rem); color: var(--text-dim); font-weight: 500; margin-top: 14px; }
-    .hero .summary { max-width: 680px; color: var(--text-dim); margin-top: 22px; font-size: 1.02rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
-    .btn {
       display: inline-flex; align-items: center; gap: 9px;
-      padding: 13px 24px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
-      cursor: pointer; transition: all 0.2s ease; border: 1px solid transparent;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid #d5e3fd;
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 26px;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 12px 28px -12px rgba(91,140,255,0.8); }
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.07); }
-    .btn-ghost { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-ring); }
+    .hero h1 { font-size: clamp(2.5rem, 6.2vw, 4.1rem); font-weight: 800; letter-spacing: -0.035em; }
+    .hero h1 .accent { color: var(--accent); }
+    .hero .role { font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--text-dim); font-weight: 500; margin-top: 16px; }
+    .hero .summary { max-width: 660px; color: var(--text-dim); margin-top: 22px; font-size: 1.04rem; }
+    .hero .summary strong { color: var(--text); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
 
-    .stats { display: flex; flex-wrap: wrap; gap: 38px; margin-top: 56px; }
-    .stat .num { font-family: 'Plus Jakarta Sans'; font-weight: 800; font-size: 2rem; background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .stat .label { font-size: 0.85rem; color: var(--text-faint); margin-top: 2px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 60px; }
+    .stat {
+      flex: 1; min-width: 150px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-sm);
+    }
+    .stat .num { font-family: 'Plus Jakarta Sans'; font-weight: 800; font-size: 2.1rem; color: var(--accent); letter-spacing: -0.03em; }
+    .stat .label { font-size: 0.86rem; color: var(--text-faint); margin-top: 2px; font-weight: 500; }
 
     /* ---------- Sections ---------- */
-    section { padding: 78px 0; }
-    .section-head { margin-bottom: 46px; max-width: 700px; }
-    .section-head .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; margin-top: 12px; }
-    .section-head p { color: var(--text-dim); margin-top: 14px; }
+    section { padding: 80px 0; }
+    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { margin-bottom: 48px; max-width: 680px; }
+    .kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+    .section-head h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); font-weight: 700; margin-top: 14px; }
+    .section-head p { color: var(--text-dim); margin-top: 14px; font-size: 1.02rem; }
 
-    /* Expertise cards */
+    /* ---------- Grid / Cards ---------- */
     .grid { display: grid; gap: 18px; }
     .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
     .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .card {
-      background: linear-gradient(180deg, var(--surface), var(--bg-soft));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: var(--shadow); }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
     .card .ico {
       width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
       background: var(--accent-soft); color: var(--accent); margin-bottom: 16px;
     }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card .ico svg { width: 23px; height: 23px; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 7px; }
     .card p { color: var(--text-dim); font-size: 0.94rem; }
 
-    /* Skills */
+    /* ---------- Skills ---------- */
     .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .skill-group { background: linear-gradient(180deg, var(--surface), var(--bg-soft)); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-    .skill-group h4 { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 16px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); }
+    .skill-group h4 { font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .tag {
-      font-size: 0.85rem; font-weight: 500; color: var(--text);
-      background: var(--surface-2); border: 1px solid var(--border-strong);
-      padding: 7px 13px; border-radius: 9px; transition: all 0.2s ease;
+      font-size: 0.85rem; font-weight: 500; color: var(--text-dim);
+      background: var(--bg-alt); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; transition: all 0.18s ease;
     }
-    .tag:hover { border-color: var(--accent); color: var(--accent); }
+    .tag:hover { color: var(--accent); background: var(--accent-soft); border-color: #d5e3fd; }
 
-    /* Timeline */
+    /* ---------- Timeline ---------- */
     .timeline { position: relative; }
-    .timeline::before { content: ""; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--accent-2), transparent); }
-    .t-item { position: relative; padding-left: 60px; padding-bottom: 40px; }
+    .timeline::before { content: ""; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--accent), var(--border)); }
+    .t-item { position: relative; padding-left: 52px; padding-bottom: 36px; }
     .t-item:last-child { padding-bottom: 0; }
     .t-item .node {
-      position: absolute; left: 8px; top: 4px;
-      width: 24px; height: 24px; border-radius: 50%;
-      background: var(--bg); border: 3px solid var(--accent);
-      box-shadow: 0 0 0 5px rgba(91,140,255,0.12);
+      position: absolute; left: 6px; top: 6px; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--surface); border: 3px solid var(--accent); box-shadow: 0 0 0 5px var(--accent-ring);
     }
-    .t-card { background: linear-gradient(180deg, var(--surface), var(--bg-soft)); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
-    .t-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+    .t-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .t-card:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); transform: translateY(-2px); }
     .t-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: baseline; }
     .t-card h3 { font-size: 1.22rem; }
-    .t-period { font-size: 0.82rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 5px 12px; border-radius: 100px; white-space: nowrap; }
-    .t-role { font-size: 0.9rem; color: var(--text-faint); margin-top: 4px; font-weight: 500; }
-    .t-desc { color: var(--text-dim); margin: 16px 0; font-size: 0.96rem; }
-    .t-list { list-style: none; display: grid; gap: 9px; }
+    .t-period { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 5px 12px; border-radius: 100px; white-space: nowrap; }
+    .t-role { font-size: 0.88rem; color: var(--text-faint); margin-top: 5px; font-weight: 500; }
+    .t-desc { color: var(--text-dim); margin: 15px 0; font-size: 0.96rem; }
+    .t-list { list-style: none; display: grid; gap: 8px; }
     .t-list li { position: relative; padding-left: 24px; color: var(--text-dim); font-size: 0.93rem; }
-    .t-list li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
-    .t-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
-    .t-stack .tag { font-size: 0.78rem; padding: 5px 11px; }
+    .t-list li::before { content: ""; position: absolute; left: 3px; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+    .t-stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .t-stack .tag { font-size: 0.78rem; padding: 5px 10px; }
 
-    /* Education */
-    .edu-card { display: flex; gap: 22px; align-items: center; background: linear-gradient(180deg, var(--surface), var(--bg-soft)); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+    .poc-date { margin: 6px 0 14px; color: var(--text-faint); font-size: 0.82rem; font-weight: 600; }
+
+    /* ---------- Education ---------- */
+    .edu-card { display: flex; gap: 22px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
     .edu-card .ico { width: 56px; height: 56px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .edu-card .ico svg { width: 28px; height: 28px; }
     .edu-card h3 { font-size: 1.15rem; }
     .edu-card p { color: var(--text-dim); margin-top: 4px; font-size: 0.95rem; }
 
-    /* Contact */
+    /* ---------- Contact ---------- */
     .contact-card {
-      text-align: center;
-      background:
-        radial-gradient(70% 120% at 50% 0%, rgba(91,140,255,0.16), transparent 70%),
-        linear-gradient(180deg, var(--surface), var(--bg-soft));
-      border: 1px solid var(--border-strong);
-      border-radius: 26px; padding: 60px 32px;
+      text-align: center; border-radius: var(--radius-lg); padding: 64px 32px; color: #fff;
+      background: linear-gradient(145deg, #1e3a8a, var(--accent) 55%, var(--accent-dark));
+      box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
     }
-    .contact-card h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
-    .contact-card p { color: var(--text-dim); max-width: 520px; margin: 16px auto 32px; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .contact-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 20% 0%, rgba(255,255,255,0.16), transparent 60%); }
+    .contact-card > * { position: relative; }
+    .contact-card h2 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.7rem); }
+    .contact-card p { color: rgba(255,255,255,0.88); max-width: 520px; margin: 16px auto 32px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 13px; justify-content: center; }
+    .contact-card .btn-primary { background: #fff; color: var(--accent-dark); }
+    .contact-card .btn-primary:hover { background: #f0f4ff; }
+    .contact-card .btn-ghost { background: transparent; border-color: rgba(255,255,255,0.4); color: #fff; }
+    .contact-card .btn-ghost:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,0.1); }
 
-    /* Footer */
-    footer { border-top: 1px solid var(--border); padding: 30px 0; }
-    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; color: var(--text-faint); font-size: 0.88rem; }
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--border); padding: 28px 0; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; color: var(--text-faint); font-size: 0.87rem; }
 
-    /* Reveal animation */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.in { opacity: 1; transform: none; }
 
-    /* Responsive */
-    @media (max-width: 820px) {
-      .nav-links { position: fixed; top: 70px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; padding: 16px 24px 24px; background: rgba(11,16,32,0.97); border-bottom: 1px solid var(--border); transform: translateY(-130%); transition: transform 0.3s ease; }
-      .nav-links.open { transform: translateY(0); }
-      .nav-links a { padding: 12px 14px; }
-      .menu-btn { display: block; }
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .nav-links {
+        position: fixed; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 2px;
+        padding: 14px 24px 22px; background: rgba(251,251,253,0.98); backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md);
+        transform: translateY(-135%); opacity: 0; pointer-events: none; transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+      .nav-links a { padding: 13px 14px; }
+      .nav-cta { margin-left: 0; text-align: center; }
+      .menu-btn { display: inline-flex; }
       .grid.cols-2, .grid.cols-3, .skill-groups { grid-template-columns: 1fr; }
-      .stats { gap: 26px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 18px; }
+      .hero { padding: 124px 0 64px; }
+      section { padding: 60px 0; }
+      .stat { min-width: 100%; }
+      .card, .t-card, .skill-group { padding: 22px; }
+      .contact-card { padding: 48px 22px; }
+      .hero-actions .btn, .contact-actions .btn { flex: 1; justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <!-- ===== Nav ===== -->
-  <header>
+  <header id="hdr">
     <div class="wrap nav">
       <a href="#top" class="brand"><span class="mark">SR</span> Sai Ram Raju</a>
       <nav class="nav-links" id="navLinks">
@@ -238,9 +265,11 @@
         <a href="#experience">Experience</a>
         <a href="#pocs">POCs</a>
         <a href="#education">Education</a>
-        <a href="#contact" class="nav-cta">Get in touch</a>
+        <a href="#contact" class="btn nav-cta">Get in touch</a>
       </nav>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
     </div>
   </header>
 
@@ -249,7 +278,7 @@
     <section class="hero">
       <div class="wrap">
         <span class="eyebrow reveal"><span class="dot"></span> Available for Power Platform engagements</span>
-        <h1 class="reveal">Sai Ram Raju<br /><span class="grad">Power Platform Consultant</span></h1>
+        <h1 class="reveal">Sai Ram Raju<br /><span class="accent">Power Platform Consultant</span></h1>
         <p class="role reveal">Building enterprise low-code solutions at WinWire Technologies</p>
         <p class="summary reveal">
           Power Platform Consultant with <strong>6+ years</strong> of IT experience specializing in application
@@ -269,8 +298,8 @@
       </div>
     </section>
 
-    <!-- ===== About / Expertise ===== -->
-    <section id="expertise">
+    <!-- ===== Expertise ===== -->
+    <section id="expertise" class="section-alt">
       <div class="wrap">
         <div class="section-head reveal" id="about">
           <span class="kicker">Areas of Expertise</span>
@@ -279,79 +308,62 @@
         </div>
         <div class="grid cols-3">
           <div class="card reveal">
-            <div class="ico">⚡</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
             <h3>Enterprise Power Apps</h3>
             <p>Designing and building Canvas &amp; model-driven apps that are scalable, responsive and maintainable for enterprise use.</p>
           </div>
           <div class="card reveal">
-            <div class="ico">🔄</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
             <h3>Process Automation</h3>
             <p>Business-process automation and approval-based workflows with Power Automate to remove manual effort and risk.</p>
           </div>
           <div class="card reveal">
-            <div class="ico">🔗</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
             <h3>Enterprise Integration</h3>
             <p>Integrating apps with line-of-business systems — SharePoint, Dataverse, ServiceNow, AWS and beyond.</p>
           </div>
           <div class="card reveal">
-            <div class="ico">🗄️</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
             <h3>Data Modelling</h3>
             <p>Backend data architecture and modelling to support reliable application functionality and reporting.</p>
           </div>
           <div class="card reveal">
-            <div class="ico">📋</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H3v10h6V11zM21 3h-6v18h6V3zM15 9H9v12h6V9z"/></svg></div>
             <h3>Requirements Analysis</h3>
             <p>Gathering and translating user requirements into scalable, maintainable, well-scoped solutions.</p>
           </div>
           <div class="card reveal">
-            <div class="ico">🤝</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <h3>Stakeholder Delivery</h3>
             <p>Strong business analysis, customer-interfacing, communication and time-management across delivery.</p>
           </div>
         </div>
 
-        <div style="height:36px"></div>
+        <div style="height:34px"></div>
 
         <div class="skill-groups">
           <div class="skill-group reveal">
             <h4>Power Platform</h4>
             <div class="tags">
-              <span class="tag">Power Apps — Canvas</span>
-              <span class="tag">Model-driven Apps</span>
-              <span class="tag">Power Automate</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">Microsoft Dataverse</span>
-              <span class="tag">Copilot Studio</span>
+              <span class="tag">Power Apps — Canvas</span><span class="tag">Model-driven Apps</span><span class="tag">Power Automate</span><span class="tag">Power BI</span><span class="tag">Microsoft Dataverse</span><span class="tag">Copilot Studio</span>
             </div>
           </div>
           <div class="skill-group reveal">
             <h4>Microsoft &amp; Cloud</h4>
             <div class="tags">
-              <span class="tag">SharePoint Online</span>
-              <span class="tag">Microsoft Teams</span>
-              <span class="tag">Azure DevOps</span>
-              <span class="tag">AWS</span>
-              <span class="tag">ServiceNow</span>
+              <span class="tag">SharePoint Online</span><span class="tag">Microsoft Teams</span><span class="tag">Azure DevOps</span><span class="tag">AWS</span><span class="tag">ServiceNow</span>
             </div>
           </div>
           <div class="skill-group reveal">
             <h4>Databases</h4>
             <div class="tags">
-              <span class="tag">SQL Server</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">SQLite</span>
+              <span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">SQLite</span>
             </div>
           </div>
           <div class="skill-group reveal">
             <h4>Development &amp; GenAI</h4>
             <div class="tags">
-              <span class="tag">TypeScript</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Express.js</span>
-              <span class="tag">React</span>
-              <span class="tag">Vite</span>
-              <span class="tag">OpenAI API</span>
-              <span class="tag">Zod</span>
+              <span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">React</span><span class="tag">Vite</span><span class="tag">OpenAI API</span><span class="tag">Zod</span>
             </div>
           </div>
         </div>
@@ -368,15 +380,11 @@
         </div>
 
         <div class="timeline">
-          <!-- Kite POA -->
           <div class="t-item reveal">
             <span class="node"></span>
             <div class="t-card">
               <div class="t-top">
-                <div>
-                  <h3>Kite POA</h3>
-                  <div class="t-role">Power Platform Consultant · Healthcare / Life Sciences</div>
-                </div>
+                <div><h3>Kite POA</h3><div class="t-role">Power Platform Consultant · Healthcare / Life Sciences</div></div>
                 <span class="t-period">Feb 2025 – Present</span>
               </div>
               <p class="t-desc">An enterprise application to track, manage and monitor Medical Manager activities related to strategic plans — enabling planning, tracking, reporting and operational visibility across business functions. Plan data is structured in SharePoint and pushed into AWS via Power Automate for downstream processing and reporting.</p>
@@ -387,21 +395,15 @@
                 <li>Monitored data pipelines, proactively validating and resolving discrepancies across the app, SharePoint and AWS.</li>
                 <li>Delivered enhancements across releases and provided production support, onboarding and access provisioning.</li>
               </ul>
-              <div class="t-stack">
-                <span class="tag">Power Apps (Canvas)</span><span class="tag">Power Automate</span><span class="tag">SharePoint Online</span><span class="tag">AWS</span>
-              </div>
+              <div class="t-stack"><span class="tag">Power Apps (Canvas)</span><span class="tag">Power Automate</span><span class="tag">SharePoint Online</span><span class="tag">AWS</span></div>
             </div>
           </div>
 
-          <!-- License Mgmt -->
           <div class="t-item reveal">
             <span class="node"></span>
             <div class="t-card">
               <div class="t-top">
-                <div>
-                  <h3>Software License Management Application</h3>
-                  <div class="t-role">Power Platform Consultant · Technology</div>
-                </div>
+                <div><h3>Software License Management Application</h3><div class="t-role">Power Platform Consultant · Technology</div></div>
                 <span class="t-period">Jul 2024 – Dec 2024</span>
               </div>
               <p class="t-desc">A custom software-license management system on the Power Platform that automates license activation/deactivation, provides approval-based workflows to escalate and track status in SharePoint, integrates with ServiceNow, and delivers real-time dashboards — reducing compliance risk and optimizing software costs.</p>
@@ -412,21 +414,15 @@
                 <li>Integrated with ServiceNow to handle licensing-related service requests efficiently.</li>
                 <li>Implemented real-time tracking dashboards to support compliance and cost optimization.</li>
               </ul>
-              <div class="t-stack">
-                <span class="tag">Power Apps (Canvas)</span><span class="tag">Power Automate</span><span class="tag">SharePoint</span><span class="tag">ServiceNow</span>
-              </div>
+              <div class="t-stack"><span class="tag">Power Apps (Canvas)</span><span class="tag">Power Automate</span><span class="tag">SharePoint</span><span class="tag">ServiceNow</span></div>
             </div>
           </div>
 
-          <!-- Factory Mgmt -->
           <div class="t-item reveal">
             <span class="node"></span>
             <div class="t-card">
               <div class="t-top">
-                <div>
-                  <h3>Factory Management Application</h3>
-                  <div class="t-role">Power Platform Consultant · Energy</div>
-                </div>
+                <div><h3>Factory Management Application</h3><div class="t-role">Power Platform Consultant · Energy</div></div>
                 <span class="t-period">Jul 2022 – Jun 2024</span>
               </div>
               <p class="t-desc">A Canvas App providing structured management of factories and their associated vendors. It offers a gallery-based interface to manage vendor and factory details, supports one-to-many vendor-factory relationships, and enables filtering and searching by vendor and status with toggle-based controls.</p>
@@ -436,9 +432,7 @@
                 <li>Implemented filtering and search to locate factories by vendor name and status, with toggle-based status controls.</li>
                 <li>Configured Power Automate flows to trigger notifications for status changes and approvals.</li>
               </ul>
-              <div class="t-stack">
-                <span class="tag">Power Apps (Canvas)</span><span class="tag">Power Automate</span><span class="tag">Dataverse</span><span class="tag">Azure DevOps</span>
-              </div>
+              <div class="t-stack"><span class="tag">Power Apps (Canvas)</span><span class="tag">Power Automate</span><span class="tag">Dataverse</span><span class="tag">Azure DevOps</span></div>
             </div>
           </div>
         </div>
@@ -446,7 +440,7 @@
     </section>
 
     <!-- ===== POCs ===== -->
-    <section id="pocs">
+    <section id="pocs" class="section-alt">
       <div class="wrap">
         <div class="section-head reveal">
           <span class="kicker">Proof of Concepts</span>
@@ -455,22 +449,18 @@
         </div>
         <div class="grid cols-2">
           <div class="card reveal">
-            <div class="ico">🧠</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3 3 3 0 0 0-3 3 3 3 0 0 0 0 6 3 3 0 0 0 3 3 3 3 0 0 0 6 0 3 3 0 0 0 3-3 3 3 0 0 0 0-6 3 3 0 0 0-3-3 3 3 0 0 0-3-3z"/><path d="M12 5v14"/></svg></div>
             <h3>Enterprise GenAI Ticket Intelligence &amp; Agentic Workflow</h3>
-            <p style="margin:8px 0 16px;color:var(--text-faint);font-size:0.85rem;font-weight:600;">May 2026 – Jun 2026</p>
+            <p class="poc-date">May 2026 – Jun 2026</p>
             <p>A GenAI support-ticket intelligence system that classifies issues, identifies priorities, recommends actions and routes tickets via deterministic rules — with human approval, mock tool execution, workflow history and a React monitoring dashboard.</p>
-            <div class="t-stack">
-              <span class="tag">TypeScript</span><span class="tag">Express.js</span><span class="tag">React</span><span class="tag">OpenAI API</span><span class="tag">SQLite</span><span class="tag">Zod</span>
-            </div>
+            <div class="t-stack"><span class="tag">TypeScript</span><span class="tag">Express.js</span><span class="tag">React</span><span class="tag">OpenAI API</span><span class="tag">SQLite</span><span class="tag">Zod</span></div>
           </div>
           <div class="card reveal">
-            <div class="ico">🤖</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></div>
             <h3>Power Platform App Support &amp; Flow Triage Assistant</h3>
-            <p style="margin:8px 0 16px;color:var(--text-faint);font-size:0.85rem;font-weight:600;">Apr 2026 – May 2026</p>
+            <p class="poc-date">Apr 2026 – May 2026</p>
             <p>A Copilot Studio support assistant for Power Platform users — answering questions on app usage, access, form errors, approval status and flow failures. It uses SharePoint docs as a knowledge source, stores tickets in Dataverse and notifies teams via Power Automate.</p>
-            <div class="t-stack">
-              <span class="tag">Copilot Studio</span><span class="tag">Power Automate</span><span class="tag">Dataverse</span><span class="tag">SharePoint</span><span class="tag">MS Teams</span>
-            </div>
+            <div class="t-stack"><span class="tag">Copilot Studio</span><span class="tag">Power Automate</span><span class="tag">Dataverse</span><span class="tag">SharePoint</span><span class="tag">MS Teams</span></div>
           </div>
         </div>
       </div>
@@ -484,7 +474,7 @@
           <h2>Academic background</h2>
         </div>
         <div class="edu-card reveal">
-          <div class="ico">🎓</div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
           <div>
             <h3>Bachelor of Technology (B.Tech)</h3>
             <p>Jawaharlal Nehru Technological University, Hyderabad</p>
@@ -494,7 +484,7 @@
     </section>
 
     <!-- ===== Contact ===== -->
-    <section id="contact">
+    <section id="contact" class="section-alt">
       <div class="wrap">
         <div class="contact-card reveal">
           <h2>Let's build something great</h2>
@@ -516,20 +506,20 @@
   </footer>
 
   <script>
-    // Mobile menu toggle
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
     menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
     navLinks.addEventListener('click', (e) => { if (e.target.tagName === 'A') navLinks.classList.remove('open'); });
 
-    // Scroll reveal
+    const hdr = document.getElementById('hdr');
+    const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-      });
+      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); } });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach((el, i) => {
-      el.style.transitionDelay = Math.min(i % 6, 5) * 60 + 'ms';
+      el.style.transitionDelay = Math.min(i % 6, 5) * 55 + 'ms';
       io.observe(el);
     });
   </script>
